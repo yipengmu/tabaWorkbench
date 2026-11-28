@@ -1,0 +1,20 @@
+name: taba-workbench
+services:
+  postgres:
+    image: postgres:17-alpine
+    ports:
+      - "127.0.0.1:54329:5432"
+    environment:
+      POSTGRES_DB: taba_workbench
+      POSTGRES_USER: payload
+      POSTGRES_PASSWORD: payload-local
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U payload -d taba_workbench"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+volumes:
+  postgres-data:
